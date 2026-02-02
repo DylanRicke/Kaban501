@@ -1,0 +1,25 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.36414.22 d17.14
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Kanban501", "..\KanbanForms\Kanban501.csproj", "{8D840D58-4671-41A8-BD8A-82C7A8CEB6C6}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{8D840D58-4671-41A8-BD8A-82C7A8CEB6C6}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{8D840D58-4671-41A8-BD8A-82C7A8CEB6C6}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{8D840D58-4671-41A8-BD8A-82C7A8CEB6C6}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{8D840D58-4671-41A8-BD8A-82C7A8CEB6C6}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {5AB4EB29-8A67-4B19-907E-2C5070FDDC36}
+	EndGlobalSection
+EndGlobal
