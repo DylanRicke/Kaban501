@@ -6,7 +6,7 @@ namespace KanbanForms
 {
     public partial class MainWindowForm : Form
     {
-        private object _selectedItem;
+        private KabanTask? _selectedItem;
         public MainWindowForm()
         {
             InitializeComponent();
@@ -30,20 +30,20 @@ namespace KanbanForms
             if (task.Status == "ToDo")
             {
                 if(ToDoListBox.Items.Count <= 14) 
-                    ToDoListBox.Items.Add(task);
+                    SortPriority(task, ToDoListBox);
                 else
                     MessageBox.Show("Working On Box Full");
             }
             if (task.Status == "WorkingOn")
             {
                 if(WorkingOnListBox.Items.Count <= 2)
-                WorkingOnListBox.Items.Add(task);
+                    SortPriority(task, WorkingOnListBox);
                 else
                     MessageBox.Show("Working On Box Full");
             }
             if (task.Status == "Done")
             {
-                DoneListBox.Items.Add(task);
+                SortPriority(task, DoneListBox);
             }
             EditButton.Enabled = false;
             DeleteButton.Enabled = false;
@@ -55,7 +55,7 @@ namespace KanbanForms
 
         private void EditButton_Click(object sender, EventArgs e)
         {
-            KabanTask task = (KabanTask)_selectedItem;
+            KabanTask task = _selectedItem;
             if (_selectedItem != null)
             {
                 if (task.Status == "ToDo")
@@ -70,13 +70,13 @@ namespace KanbanForms
                 {
                     DoneListBox.Items.Remove(task);
                 }
-                AddEdit addEdit = new AddEdit((KabanTask)_selectedItem);
+                AddEdit addEdit = new AddEdit(_selectedItem);
                 addEdit.ShowDialog();
                 if (task.Status == "ToDo")
                 {
                     if (ToDoListBox.Items.Count <= 14)
                     { 
-                        ToDoListBox.Items.Add(task);
+                        SortPriority(task, ToDoListBox);
                         ToDoListBox.Invalidate();
                     }
                     else
@@ -86,7 +86,7 @@ namespace KanbanForms
                 {
                     if (WorkingOnListBox.Items.Count <= 2)
                     {
-                        WorkingOnListBox.Items.Add(task);
+                        SortPriority(task, WorkingOnListBox);
                         WorkingOnListBox.Invalidate();
                     }
                     else
@@ -94,7 +94,7 @@ namespace KanbanForms
                 }
                 if (task.Status == "Done")
                 {
-                    DoneListBox.Items.Add(task);
+                    SortPriority(task, DoneListBox);
 
                 }
                 EditButton.Enabled = false;
@@ -106,7 +106,7 @@ namespace KanbanForms
         {
             if (ToDoListBox.SelectedIndex != -1)
             {
-                _selectedItem = ToDoListBox.SelectedItem;
+                _selectedItem = (KabanTask)ToDoListBox.SelectedItem;
                 WorkingOnListBox.ClearSelected();
                 DoneListBox.ClearSelected();
             }
@@ -121,7 +121,7 @@ namespace KanbanForms
         {
             if (WorkingOnListBox.SelectedIndex != -1)
             {
-                _selectedItem = WorkingOnListBox.SelectedItem;
+                _selectedItem = (KabanTask)WorkingOnListBox.SelectedItem;
                 ToDoListBox.ClearSelected();
                 DoneListBox.ClearSelected();
 
@@ -137,7 +137,7 @@ namespace KanbanForms
         {
             if (DoneListBox.SelectedIndex != -1)
             {
-                _selectedItem = DoneListBox.SelectedItem;
+                _selectedItem = (KabanTask)DoneListBox.SelectedItem;
                 ToDoListBox.ClearSelected();
                 WorkingOnListBox.ClearSelected();
             }
@@ -152,7 +152,7 @@ namespace KanbanForms
         {
             if (_selectedItem != null)
             {
-                KabanTask task = (KabanTask)_selectedItem;
+                KabanTask task = _selectedItem;
                 if (_selectedItem != null)
                 {
                     if (task.Status == "ToDo")
@@ -208,13 +208,13 @@ namespace KanbanForms
                 {
                     string[] properties = line.Split(',');
                     DateTime date = DateTime.Parse(properties[2]);
-                    KabanTask task = new KabanTask(properties[0], properties[1], date, properties[3]);
+                    KabanTask task = new KabanTask(properties[0], properties[1], date, properties[3], int.Parse(properties[4]));
                     if (task.Status == "ToDo")
-                        ToDoListBox.Items.Add(task);
+                        SortPriority(task, ToDoListBox);
                     else if (task.Status == "WorkingOn")
-                        WorkingOnListBox.Items.Add(task);
+                        SortPriority(task, WorkingOnListBox);
                     else if (task.Status == "Done")
-                        DoneListBox.Items.Add(task);
+                        SortPriority(task, DoneListBox);
                     ToDoListBox.Invalidate();
                     WorkingOnListBox.Invalidate();
                     DoneListBox.Invalidate();
@@ -244,6 +244,28 @@ namespace KanbanForms
                 TextFormatFlags.Left | TextFormatFlags.VerticalCenter
                 );
             e.DrawFocusRectangle();
+        }
+        private void SortPriority(KabanTask task, ListBox listbox) 
+        {
+            KabanTask[] items = listbox.Items.Cast<KabanTask>().ToArray();
+            if (items.Count() == 0) 
+                listbox.Items.Add(task);
+            else
+            {
+                for (int i = 0; i < items.Count(); i++)
+                {
+                    if (task.Priority < items[i].Priority)
+                    {
+                        listbox.Items.Insert(i, task);
+                        return;
+                    }
+                    else if (i == items.Count() - 1)
+                    {
+                        listbox.Items.Add(task);
+                        return;
+                    }
+                }
+            }
         }
     }
 }

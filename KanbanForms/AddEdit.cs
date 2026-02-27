@@ -23,6 +23,7 @@ namespace Kanban501
             ResourceBox.Text = task.Resources;
             DateBox.Value = task.DueDate;
             StatusBox.Text = task.Status;
+            PriorityBox.Text = task.Priority.ToString(); ;
             
         }
         private void OkButton_Click(object sender, EventArgs e)
@@ -32,6 +33,7 @@ namespace Kanban501
             _task.Name = ActivityBox.Text;
             _task.Resources = ResourceBox.Text;
             _task.DueDate = DateBox.Value;
+            _task.Priority = int.Parse(PriorityBox.Text);
             this.Close();       
         }
 

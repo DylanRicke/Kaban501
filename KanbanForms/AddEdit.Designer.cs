@@ -38,6 +38,8 @@
             label4 = new Label();
             CancelButton = new Button();
             OkButton = new Button();
+            label6 = new Label();
+            PriorityBox = new ComboBox();
             SuspendLayout();
             // 
             // label1
@@ -132,11 +134,32 @@
             OkButton.UseVisualStyleBackColor = true;
             OkButton.Click += OkButton_Click;
             // 
+            // label6
+            // 
+            label6.AutoSize = true;
+            label6.Font = new Font("Segoe UI", 11F);
+            label6.Location = new Point(487, 122);
+            label6.Name = "label6";
+            label6.Size = new Size(73, 25);
+            label6.TabIndex = 11;
+            label6.Text = "Priority";
+            // 
+            // PriorityBox
+            // 
+            PriorityBox.FormattingEnabled = true;
+            PriorityBox.Items.AddRange(new object[] { "0 ", "1", "2" });
+            PriorityBox.Location = new Point(490, 154);
+            PriorityBox.Name = "PriorityBox";
+            PriorityBox.Size = new Size(70, 28);
+            PriorityBox.TabIndex = 12;
+            // 
             // AddEdit
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(630, 386);
+            Controls.Add(PriorityBox);
+            Controls.Add(label6);
             Controls.Add(OkButton);
             Controls.Add(CancelButton);
             Controls.Add(label4);
@@ -166,5 +189,7 @@
         private Label label4;
         private Button CancelButton;
         private Button OkButton;
+        private Label label6;
+        private ComboBox PriorityBox;
     }
 }

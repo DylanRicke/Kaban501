@@ -16,14 +16,17 @@ namespace Kanban501
 
         public string Status { get; set; } = "";
 
+        public int Priority { get; set; } = 2;
+
 
         public KabanTask() { }
-        public KabanTask(string n, string r, DateTime d, string s) 
+        public KabanTask(string n, string r, DateTime d, string s, int p) 
         {
             Name = n;
             Resources = r;
             DueDate = d;
             Status = s;
+            Priority = p;
         }
         public override string ToString()
         {
@@ -31,7 +34,7 @@ namespace Kanban501
         }
         public string ConvertToSave()
         {
-            string text = string.Format("{0},{1},{2},{3}", Name, Resources, DueDate.ToString(), Status);
+            string text = string.Format("{0},{1},{2},{3},{4}", Name, Resources, DueDate.ToString(), Status, Priority);
             return text;
         }
     }
